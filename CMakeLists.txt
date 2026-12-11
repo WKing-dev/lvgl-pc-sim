@@ -77,7 +77,12 @@ if(USE_FREERTOS)
     list(APPEND MAIN_SOURCES src/freertos_main.c src/freertos/freertos_posix_port.c ${FREERTOS_SOURCES})
     list(APPEND MAIN_LIBS freertos_config freertos_kernel)
 else()
-    list(APPEND MAIN_SOURCES src/main.c)
+    list(APPEND MAIN_SOURCES
+         src/main.c
+         src/tablet-lvgl/tablet_games.c
+         src/tablet-lvgl/tablet_wallpaper.c
+         src/tablet-lvgl/tablet_font.c
+         )
 endif()
 
 
